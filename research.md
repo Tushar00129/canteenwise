@@ -1,27 +1,37 @@
 
-# CanteenWise – Initial Research
+# CanteenWise - Research
 
 ## Problem
-I am investigating whether the college canteen
-prepares more food than students actually purchase,
-leading to unnecessary leftovers.
+[Describe the actual problem confirmed at my college
+canteen after fieldwork.]
 
-## Location
-[Enter your actual college canteen location]
-
-## Person affected
-[Enter the canteen owner's or staff member's name
-after identifying and speaking with them.]
+## Person Affected
+Name: [Actual name]
+Role: [Actual role]
+Location: [Actual location]
 
 ## Existing Solutions
+
+### 1. FAO Optiwaste
+FAO Optiwaste helps organizations track and analyze
+food waste using digital records and reporting.
+
+Why it may not fit:
+[Explain based on the canteen staff's actual needs.]
+
+### 2. Amrita Campus Food Waste Tracking
+Amrita describes campus-level measurement and
+monitoring of food waste.
+
+Why it may not fit:
+[Explain the difference from this canteen's needs.]
+
+## Sources Read
 1. FAO Optiwaste
-2. Campus food waste tracking systems
+   https://www.fao.org/platform-food-loss-waste/food-waste/fao-optiwaste
+
+2. Amrita Campus Food Waste Tracking
+   https://www.amrita.edu/unsdg-26/sdg2/campus-food-waste-tracking/
 
 ## Initial Hypothesis
-Using historical preparation and sales records
-may help canteen staff estimate food quantities
-more accurately.
-
-## Research Sources
-1. https://www.fao.org/platform-food-loss-waste/
-2. [Add a second source you actually read]
+[Write your hypothesis and revise it after fieldwork.]
