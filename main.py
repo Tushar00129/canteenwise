@@ -1,9 +1,59 @@
-
+from math import ceil
 import matplotlib.pyplot as plt
 import pandas as pd
 
 # Read sample data
+# Read and validate CSV data
+
 df = pd.read_csv("sample_data.csv")
+
+required_columns = [
+    "date",
+    "food_item",
+    "prepared_qty",
+    "sold_qty",
+    "leftover_qty",
+    "unit"
+]
+
+# Check required columns
+missing_columns = [
+    col for col in required_columns if col not in df.columns
+]
+
+if missing_columns:
+    raise ValueError(f"Missing columns: {missing_columns}")
+
+# Check missing values
+if df[required_columns].isnull().any().any():
+    raise ValueError("CSV contains missing values!")
+
+# Convert quantity columns to numeric
+quantity_columns = [
+    "prepared_qty",
+    "sold_qty",
+    "leftover_qty"
+]
+
+for col in quantity_columns:
+    df[col] = pd.to_numeric(df[col], errors="raise")
+
+# Check negative quantities
+if (df[quantity_columns] < 0).any().any():
+    raise ValueError("Negative quantities are not allowed!")
+
+# Check sales cannot exceed preparation
+if (df["sold_qty"] > df["prepared_qty"]).any():
+    raise ValueError("Sold quantity cannot exceed prepared quantity!")
+
+# Check leftover calculation
+if not (
+    df["leftover_qty"] ==
+    df["prepared_qty"] - df["sold_qty"]
+).all():
+    raise ValueError("Incorrect leftover quantities!")
+
+print("CSV validation successful!")
 
 # Calculate leftover quantity
 df["leftover_qty"] = (
@@ -68,21 +118,43 @@ plt.show()
 # FOOD PREPARATION RECOMMENDATIONS
 # =====================================
 
-print("\n====== PREPARATION RECOMMENDATIONS ======")
+print("\n========== PREPARATION RECOMMENDATIONS ==========")
 
-SAFETY_BUFFER = 0.10
+SAFETY_BUFFER = 0.10  # 10% extra food
 
 for food, row in report.iterrows():
+    food_records = df[df["food_item"] == food]
 
-    average_sales = row["total_sold"] / len(
-        df[df["food_item"] == food]
+    average_sales = (
+        row["total_sold"] / len(food_records)
     )
 
-    recommended_qty = round(
+    recommended_qty = ceil(
         average_sales * (1 + SAFETY_BUFFER)
     )
 
-    print("\nFood Item:", food)
-    print("Average Daily Sales:", round(average_sales, 2))
-    print("Recommended Preparation:", recommended_qty, "plates")
+    print(f"{food}:")
+    print(f"  Average Sales: {average_sales:.2f} plates")
+    print(f"  Recommended Preparation: {recommended_qty} plates")
+# =====================================
+# HIGH WASTE FOOD DETECTION
+# =====================================
 
+print("\n========== HIGH WASTE FOOD ALERT ==========")
+
+WASTE_LIMIT = 12
+
+for food, row in report.iterrows():
+
+    waste_percentage = row["waste_percentage"]
+
+    if waste_percentage > WASTE_LIMIT:
+        print(
+            f"WARNING: {food} has high waste "
+            f"({waste_percentage:.2f}%)"
+        )
+    else:
+        print(
+            f"OK: {food} waste is under control "
+            f"({waste_percentage:.2f}%)"
+        )
