@@ -1,0 +1,23 @@
+
+date,food_item,prepared_qty,sold_qty,leftover_qty,unit
+2026-12-01,Veg Thali,45,39,6,plates
+2026-12-01,Chole Bhature,35,31,4,plates
+2026-12-01,Idli,40,34,6,plates
+2026-12-02,Veg Thali,50,43,7,plates
+2026-12-02,Chole Bhature,38,35,3,plates
+2026-12-02,Idli,42,36,6,plates
+2026-12-03,Veg Thali,48,44,4,plates
+2026-12-03,Chole Bhature,40,33,7,plates
+2026-12-03,Idli,45,39,6,plates
+2026-12-04,Veg Thali,52,46,6,plates
+2026-12-04,Chole Bhature,42,38,4,plates
+2026-12-04,Idli,40,32,8,plates
+2026-12-05,Veg Thali,46,40,6,plates
+2026-12-05,Chole Bhature,36,30,6,plates
+2026-12-05,Idli,44,41,3,plates
+2026-12-06,Veg Thali,55,48,7,plates
+2026-12-06,Chole Bhature,43,39,4,plates
+2026-12-06,Idli,47,42,5,plates
+2026-12-07,Veg Thali,49,45,4,plates
+2026-12-07,Chole Bhature,39,34,5,plates
+2026-12-07,Idli,41,37,4,plates
