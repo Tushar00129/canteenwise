@@ -158,3 +158,11 @@ for food, row in report.iterrows():
             f"OK: {food} waste is under control "
             f"({waste_percentage:.2f}%)"
         )
+    # =====================================
+# EXPORT FOOD WASTE REPORT
+# =====================================
+
+report.to_csv("canteen_report.csv")
+
+print("\nReport exported successfully!")
+print("File created: canteen_report.csv")
